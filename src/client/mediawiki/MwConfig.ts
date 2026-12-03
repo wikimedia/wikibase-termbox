@@ -11,6 +11,8 @@ type MwConfigValues = {
 		messageHtml: string;
 	};
 	wgEditSubmitButtonLabelPublish: boolean;
+	wgConfirmEditCaptchaNeededForGenericEdit: string | null;
+	wbHCaptchaPrivacyPolicyHtml: string | null;
 	wbEntityId: string;
 	wgRevisionId: number;
 	wgPageName: string;

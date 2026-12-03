@@ -23,6 +23,11 @@
 				@click="$emit( 'cancel' )"
 			/>
 		</div>
+		<p
+			v-if="config.hCaptchaPrivacyPolicyHtml"
+			class="wb-ui-license-agreement__hcaptcha-notice"
+			v-html="config.hCaptchaPrivacyPolicyHtml"
+		/>
 	</div>
 </template>
 
@@ -66,7 +71,9 @@ export default defineComponent( {
 		},
 	},
 	mounted(): void {
-		this.$el.querySelectorAll( '.wb-ui-license-agreement__message a' ).forEach( ( $link: HTMLAnchorElement ) => {
+		this.$el.querySelectorAll(
+			'.wb-ui-license-agreement__message a, .wb-ui-license-agreement__hcaptcha-notice a',
+		).forEach( ( $link: HTMLAnchorElement ) => {
 			$link.setAttribute( 'target', '_blank' );
 
 			// protect older browsers from a window.opener vulnerability: https://mathiasbynens.github.io/rel-noopener/
@@ -123,6 +130,15 @@ export default defineComponent( {
 
 	&__persist {
 		margin: 16px 0;
+	}
+
+	&__hcaptcha-notice {
+		margin-top: 16px;
+		line-height: 1.2;
+
+		.external {
+			padding-right: 13px;
+		}
 	}
 }
 </style>

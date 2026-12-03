@@ -24,6 +24,8 @@ export default function ( mwWindow: MwWindow ): { config: ConfigOptions, service
 		licenseAgreementInnerHtml: mwWindow.mw.config.get( 'wbCopyright' ).messageHtml,
 		editSubmitButtonLabelPublish: mwWindow.mw.config.get( 'wgEditSubmitButtonLabelPublish' ),
 		copyrightVersion: mwWindow.mw.config.get( 'wbCopyright' ).version,
+		hCaptchaPrivacyPolicyHtml: mwWindow.mw.config.get( 'wgConfirmEditCaptchaNeededForGenericEdit' ) === 'hcaptcha' ?
+			mwWindow.mw.config.get( 'wbHCaptchaPrivacyPolicyHtml' ) || '' : '',
 	};
 
 	const contentLanguages = mwWindow.wb.WikibaseContentLanguages.getTermLanguages();

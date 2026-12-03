@@ -66,6 +66,19 @@ describe( 'LicenseAgreement', () => {
 		expect( link.attributes( 'rel' ) ).toBe( 'nofollow noopener noreferrer' );
 	} );
 
+	it( 'shows the hCaptcha privacy notice after the buttons', () => {
+		const hCaptchaConfig = newConfigMixin( { hCaptchaPrivacyPolicyHtml: '<a>hCaptcha</a>' } as ConfigOptions );
+		const wrapper = shallowMount( LicenseAgreement, { mixins: [ hCaptchaConfig, messages ] } );
+
+		const notice = wrapper.find( '.wb-ui-license-agreement__button-group + p' );
+		expect( notice.find( 'a' ).attributes( 'target' ) ).toBe( '_blank' );
+	} );
+
+	it( 'hides the hCaptcha privacy notice if not configured', () => {
+		const wrapper = shallowMount( LicenseAgreement, { mixins } );
+		expect( wrapper.find( '.wb-ui-license-agreement__hcaptcha-notice' ).exists() ).toBe( false );
+	} );
+
 	describe( 'save / publish button', () => {
 		[ [ MessageKey.PUBLISH, 'publish' ], [ MessageKey.SAVE, 'save' ] ].forEach( ( buttonConfig ) => {
 			it( 'has a labelled button which emits save', () => {

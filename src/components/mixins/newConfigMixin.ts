@@ -5,6 +5,7 @@ export interface ConfigOptions {
 	licenseAgreementInnerHtml: string;
 	editSubmitButtonLabelPublish: boolean;
 	copyrightVersion: string;
+	hCaptchaPrivacyPolicyHtml?: string;
 }
 
 export default function newConfigMixin( config: ConfigOptions ): ComponentOptions {
